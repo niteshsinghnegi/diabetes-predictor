@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Diabetes AI Predictor</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #0f0f1a, #000);
+    color: white;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* MAIN CONTAINER */
+.wrapper {
+    display: flex;
+    width: 900px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(0,255,150,0.2);
+}
+
+/* LEFT PANEL */
+.left {
+    width: 55%;
+    padding: 30px;
+}
+
+.title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #00ffae;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    background: rgba(255,255,255,0.1);
+    color: white;
+}
+
+input::placeholder {
+    color: #bbb;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: linear-gradient(90deg, #00ffae, #00c3ff);
+    border: none;
+    border-radius: 10px;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* RIGHT PANEL */
+.right {
+    width: 45%;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.right h2 {
+    color: #00ffae;
+    margin-bottom: 15px;
+}
+
+.result-box {
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.1);
+    text-align: center;
+    width: 90%;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+/* BADGES */
+.high {
+    color: #ff4d4d;
+    font-weight: bold;
+}
+
+.low {
+    color: #00ffae;
+    font-weight: bold;
+}
+
+/* ANIMATION */
+.wrapper {
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px){
+    .wrapper{
+        flex-direction: column;
+        width: 90%;
+    }
+    .left, .right{
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- LEFT INPUT -->
+    <div class="left">
+        <div class="title">🧠 Diabetes AI Predictor</div>
+
+        <form action="/predict" method="post">
+
+            <input name="f1" placeholder="Pregnancies" required>
+            <input name="f2" placeholder="Glucose" required>
+            <input name="f3" placeholder="Blood Pressure" required>
+            <input name="f4" placeholder="Skin Thickness" required>
+            <input name="f5" placeholder="Insulin" required>
+            <input name="f6" placeholder="BMI" required>
+            <input name="f7" placeholder="Diabetes Pedigree" required>
+            <input name="f8" placeholder="Age" required>
+
+            <button type="submit">Predict Risk</button>
+        </form>
+    </div>
+
+    <!-- RIGHT RESULT -->
+    <div class="right">
+        <h2>Prediction Result</h2>
+
+        <div class="result-box">
+
+            {% if prediction_text %}
+                {% if "High" in prediction_text %}
+                    <span class="high">⚠️ {{ prediction_text }}</span>
+                {% else %}
+                    <span class="low">✅ {{ prediction_text }}</span>
+                {% endif %}
+            {% else %}
+                Enter values and click Predict
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
